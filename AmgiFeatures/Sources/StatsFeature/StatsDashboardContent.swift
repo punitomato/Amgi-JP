@@ -45,7 +45,7 @@ struct StatsDashboardContent: View {
                     ContentUnavailableView {
                         Label("Couldn't Load Stats", systemImage: "exclamationmark.triangle")
                     } description: {
-                        Text(message)
+                        Text(LocalizedStringKey(message))
                     } actions: {
                         Button("Try Again") { onRetry() }
                     }
@@ -118,7 +118,7 @@ struct StatsDashboardContent: View {
             Image(systemName: icon)
                 .amgiFont(.caption)
                 .accessibilityHidden(true)
-            Text(label)
+            Text(LocalizedStringKey(label))
                 .fontWeight(.medium)
                 .lineLimit(1)
             Image(systemName: "chevron.up.chevron.down")

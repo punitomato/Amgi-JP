@@ -1,0 +1,17 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "NSMicrophoneUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "発音やその他の音声をフラッシュカードに直接録音するために使用します。"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

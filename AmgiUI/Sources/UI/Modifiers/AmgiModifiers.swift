@@ -91,11 +91,11 @@ public struct AmgiStatusMessageView: View {
 
     public var body: some View {
         VStack(spacing: AmgiSpacing.md) {
-            Label(title, systemImage: systemImage)
+            Label(LocalizedStringKey(title), systemImage: systemImage)
                 .amgiFont(.bodyEmphasis)
                 .foregroundStyle(tone.foregroundColor(palette))
 
-            Text(message)
+            Text(LocalizedStringKey(message))
                 .amgiFont(.caption)
                 .foregroundStyle(palette.textSecondary)
                 .multilineTextAlignment(.center)

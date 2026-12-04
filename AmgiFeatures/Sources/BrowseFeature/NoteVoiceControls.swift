@@ -52,7 +52,7 @@ struct NoteVoiceClipRow: View {
     var body: some View {
         HStack {
             Button(action: onPlay) {
-                Label(title, systemImage: isPlaying ? "stop.circle.fill" : "play.circle.fill")
+                Label(LocalizedStringKey(title), systemImage: isPlaying ? "stop.circle.fill" : "play.circle.fill")
             }
             .buttonStyle(.borderless)
             .foregroundStyle(palette.accent)

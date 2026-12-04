@@ -91,7 +91,7 @@ struct WatchReviewView: View {
     }
     private func reviewButton(_ title: String, color: Color, font: Font = .headline, action: @escaping () -> Void) -> some View {
         Button(action: action) {
-            Text(title)
+            Text(LocalizedStringKey(title))
                 .font(font)
                 .frame(maxWidth: .infinity)
                 .padding(12)

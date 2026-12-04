@@ -56,7 +56,7 @@ public struct AmgiHeroSummary<Decoration: View, Footer: View>: View {
                             .amgiFont(size: 56, weight: .bold, tracking: -1.2, relativeTo: .largeTitle)
                             .foregroundStyle(.white)
                         if let subtitle {
-                            Text(subtitle)
+                            Text(LocalizedStringKey(subtitle))
                                 .amgiFont(size: 15, weight: .regular, relativeTo: .subheadline)
                                 .foregroundStyle(.white.opacity(0.85))
                         }

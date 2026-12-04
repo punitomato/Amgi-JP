@@ -172,7 +172,7 @@ private struct HeatmapSummaryRow: View {
             Text("\(value)")
                 .amgiFont(.captionBold, .monospacedDigits)
                 .foregroundStyle(palette.textPrimary)
-            Text(label)
+            Text(LocalizedStringKey(label))
                 .amgiFont(.micro)
                 .foregroundStyle(palette.textSecondary)
         }
@@ -229,7 +229,7 @@ private struct HeatmapMonthHeader: View {
             Spacer().frame(width: weekdayLabelWidth)
             ForEach(grid.weeks) { week in
                 if let label = week.monthLabel {
-                    Text(label)
+                    Text(LocalizedStringKey(label))
                         .font(.system(size: 9))
                         .foregroundStyle(palette.textSecondary)
                         .fixedSize()

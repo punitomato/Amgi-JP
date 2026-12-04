@@ -88,12 +88,12 @@ struct SettingsRowLink<Destination: View>: View {
         } label: {
             HStack(spacing: AmgiSpacing.md) {
                 iconTile
-                Text(title)
+                Text(LocalizedStringKey(title))
                     .amgiFont(.body)
                     .foregroundStyle(palette.textPrimary)
                 Spacer(minLength: AmgiSpacing.sm)
                 if let detail {
-                    Text(detail)
+                    Text(LocalizedStringKey(detail))
                         .amgiFont(.body)
                         .foregroundStyle(palette.textSecondary)
                         .lineLimit(1)
@@ -161,7 +161,7 @@ struct SettingsSectionHeader: View {
     let title: String
 
     var body: some View {
-        Text(title)
+        Text(LocalizedStringKey(title))
             .amgiFont(.micro)
             .fontWeight(.semibold)
             .textCase(.uppercase)

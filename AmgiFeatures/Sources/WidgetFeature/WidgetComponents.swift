@@ -64,7 +64,7 @@ struct CountLegendRow: View {
             Circle()
                 .fill(color)
                 .frame(width: 8, height: 8)
-            Text(label)
+            Text(LocalizedStringKey(label))
                 .amgiFont(.caption)
                 .foregroundStyle(palette.textSecondary)
                 .frame(maxWidth: .infinity, alignment: .leading)

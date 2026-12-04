@@ -183,7 +183,7 @@ private extension HeatmapChartOptimized {
             Spacer().frame(width: weekdayLabelWidth)
             ForEach(grid.weeks) { week in
                 if let label = week.monthLabel {
-                    Text(label)
+                    Text(LocalizedStringKey(label))
                         .font(.system(size: 9))
                         .foregroundStyle(palette.textSecondary)
                         .fixedSize()
@@ -259,7 +259,7 @@ private extension HeatmapChartOptimized {
             Text(value)
                 .amgiFont(.bodyEmphasis)
                 .monospacedDigit()
-            Text(label)
+            Text(LocalizedStringKey(label))
                 .amgiFont(.micro)
                 .foregroundStyle(palette.textSecondary)
         }

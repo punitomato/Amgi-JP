@@ -70,7 +70,7 @@ public struct InsightRow: View {
 
     public var body: some View {
         HStack {
-            Text(label)
+            Text(LocalizedStringKey(label))
                 .foregroundStyle(palette.textPrimary)
                 .frame(maxWidth: .infinity, alignment: .leading)
             Text(value)

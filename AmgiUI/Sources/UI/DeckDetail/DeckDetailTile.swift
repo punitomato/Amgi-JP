@@ -48,7 +48,7 @@ public struct DeckDetailTile: View {
 
     private func countColumn(label: String, value: Int, color: Color) -> some View {
         VStack(spacing: 4) {
-            Text(label)
+            Text(LocalizedStringKey(label))
                 .amgiFont(size: 12, weight: .semibold, tracking: 0.4)
                 .textCase(.uppercase)
                 .foregroundStyle(palette.textSecondary)

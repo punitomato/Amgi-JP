@@ -28,12 +28,12 @@ struct TextPromptSheet: View {
         NavigationStack {
             Form {
                 Section {
-                    TextField(placeholder, text: $text)
+                    TextField(LocalizedStringKey(placeholder), text: $text)
                         .autocorrectionDisabled()
                         .textInputAutocapitalization(capitalization)
                         .keyboardType(keyboard)
                 } footer: {
-                    if let footer { Text(footer) }
+                    if let footer { Text(LocalizedStringKey(footer)) }
                 }
             }
             .navigationTitle(title)
@@ -46,7 +46,7 @@ struct TextPromptSheet: View {
             ) { _ in
                 Button("OK") {}
             } message: { message in
-                Text(message)
+                Text(LocalizedStringKey(message))
             }
         }
     }

@@ -119,7 +119,7 @@ private extension ReviewsChart {
     func footerItem(_ label: String, value: String) -> some View {
         VStack(spacing: 2) {
             Text(value).amgiFont(.captionBold).monospacedDigit()
-            Text(label).amgiFont(.caption).foregroundStyle(palette.textSecondary)
+            Text(LocalizedStringKey(label)).amgiFont(.caption).foregroundStyle(palette.textSecondary)
         }
         .frame(maxWidth: .infinity)
     }

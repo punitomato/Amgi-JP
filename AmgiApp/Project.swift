@@ -14,6 +14,8 @@ let project = Project(
     name: "AmgiApp",
     options: .options(
         automaticSchemesOptions: .disabled,
+        defaultKnownRegions: ["en", "ja"],
+        developmentRegion: "en",
         disableSynthesizedResourceAccessors: true
     ),
     settings: AmgiModule.settings,
@@ -28,6 +30,8 @@ let project = Project(
             sources: [.glob("Sources/**", excluding: ["Sources/Widgets/**", "Sources/Watch/**"])],
             resources: [
                 "Resources/Assets.xcassets",
+                "Resources/Localizable.xcstrings",
+                "Resources/InfoPlist.xcstrings",
                 "Resources/AppIcons/**",
                 .folderReference(path: "Resources/mathjax"),
                 .folderReference(path: "Resources/Review"),
@@ -42,6 +46,7 @@ let project = Project(
                 .target(name: "AmgiWidget"),
             ],
             settings: .settings(base: cxxSettings.merging([
+                "STRING_CATALOG_GENERATE_SYMBOLS": "NO",
                 "ASSETCATALOG_COMPILER_APPICON_NAME": "Dojang",
                 "ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES[sdk=iphone*]": "Handwritten DeepTeal Midnight Celadon Persimmon",
             ]) { _, value in value })
@@ -54,12 +59,16 @@ let project = Project(
             deploymentTargets: .iOS("18.0"),
             infoPlist: .file(path: "Sources/Widgets/Info.plist"),
             sources: ["Sources/Widgets/**"],
+            resources: ["Resources/Localizable.xcstrings"],
             entitlements: .file(path: "AmgiWidget.entitlements"),
             dependencies: [
                 .project(target: "WidgetFeature", path: .relativeToRoot("AmgiFeatures")),
                 .sdk(name: "WidgetKit", type: .framework),
                 .sdk(name: "SwiftUI", type: .framework),
-            ]
+            ],
+            settings: .settings(base: [
+                "STRING_CATALOG_GENERATE_SYMBOLS": "NO",
+            ])
         ),
         .target(
             name: "AmgiWatchApp",
@@ -71,8 +80,10 @@ let project = Project(
                 "CFBundleShortVersionString": "$(MARKETING_VERSION)",
                 "CFBundleVersion": "$(CURRENT_PROJECT_VERSION)",
                 "WKCompanionAppBundleIdentifier": "com.amgiapp.AmgiApp",
+                "CFBundleLocalizations": ["en", "ja"],
             ]),
             sources: ["Sources/Watch/**"],
+            resources: ["Resources/Localizable.xcstrings"],
             dependencies: [
                 .project(target: "AnkiKit", path: .relativeToRoot(".")),
                 .project(target: "Theme", path: .relativeToRoot("AmgiUI")),
@@ -92,6 +103,7 @@ let project = Project(
             settings: .settings(base: [
                 "ASSETCATALOG_COMPILER_APPICON_NAME": "AppIcon",
                 "SKIP_INSTALL": "YES",
+                "STRING_CATALOG_GENERATE_SYMBOLS": "NO",
             ])
         ),
         .target(

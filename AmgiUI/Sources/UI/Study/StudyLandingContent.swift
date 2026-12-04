@@ -205,7 +205,7 @@ public struct StudyLandingContent: View {
     // MARK: - Helpers
 
     private func sectionHeader(_ title: String) -> some View {
-        Text(title)
+        Text(LocalizedStringKey(title))
             .amgiFont(.sectionHeading)
             .foregroundStyle(palette.textPrimary)
             .padding(.bottom, 8)

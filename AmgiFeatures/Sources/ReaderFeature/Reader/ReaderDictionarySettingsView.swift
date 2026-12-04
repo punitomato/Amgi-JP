@@ -34,7 +34,7 @@ package struct ReaderDictionarySettingsView: View {
     @Shared(.appStorage(ReaderPreferences.Keys.popupAudioSourceTemplate))
     private var audioTemplate: String = ""
     @Shared(.appStorage(ReaderPreferences.Keys.popupAudioPlaybackMode))
-    private var audioPlaybackModeRaw: String = LookupAudioPlaybackMode.interrupt.rawValue
+    private var audioPlaybackModeRaw: String = LookupAudioPlaybackMode.mix.rawValue
     @Shared(.appStorage(ReaderPreferences.Keys.popupAudioAutoplay))
     private var audioAutoplay: Bool = false
 
@@ -61,7 +61,7 @@ package struct ReaderDictionarySettingsView: View {
                 Toggle("Autoplay audio", isOn: Binding($audioAutoplay))
                 Picker("Playback mode", selection: Binding($audioPlaybackModeRaw)) {
                     ForEach(LookupAudioPlaybackMode.allCases) { mode in
-                        Text(mode.label).tag(mode.rawValue)
+                        Text(LocalizedStringKey(mode.label)).tag(mode.rawValue)
                     }
                 }
                 VStack(alignment: .leading, spacing: 4) {

@@ -22,7 +22,7 @@ struct StatsChartTooltip: View {
 
     public var body: some View {
         VStack(alignment: .leading, spacing: AmgiSpacing.xxs) {
-            Text(title)
+            Text(LocalizedStringKey(title))
                 .amgiFont(.captionBold)
                 .foregroundStyle(palette.textPrimary)
 

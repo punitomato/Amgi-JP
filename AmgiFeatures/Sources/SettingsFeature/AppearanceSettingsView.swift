@@ -105,7 +105,7 @@ private struct ThemeCard: View {
                 if isSelected {
                     Image(systemName: "checkmark.circle.fill")
                 }
-                Text(label).bold()
+                Text(LocalizedStringKey(label)).bold()
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
             .padding(AmgiSpacing.md)

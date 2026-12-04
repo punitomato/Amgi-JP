@@ -131,7 +131,7 @@ private extension PeriodStatsCard {
     func statItem(title: String, value: String, color: Color) -> some View {
         VStack(spacing: AmgiSpacing.xxs) {
             Text(value).amgiFont(.sectionHeading).foregroundStyle(color)
-            Text(title).amgiFont(.caption).foregroundStyle(palette.textSecondary)
+            Text(LocalizedStringKey(title)).amgiFont(.caption).foregroundStyle(palette.textSecondary)
         }
         .frame(maxWidth: .infinity)
         .accessibilityElement(children: .ignore)
@@ -142,7 +142,7 @@ private extension PeriodStatsCard {
     func statBadge(_ title: String, count: Int, color: Color) -> some View {
         VStack(spacing: AmgiSpacing.xxs) {
             Text("\(count)").amgiFont(.bodyEmphasis).foregroundStyle(color)
-            Text(title).amgiFont(.micro).foregroundStyle(palette.textSecondary)
+            Text(LocalizedStringKey(title)).amgiFont(.micro).foregroundStyle(palette.textSecondary)
         }
         .frame(maxWidth: .infinity)
         .accessibilityElement(children: .ignore)

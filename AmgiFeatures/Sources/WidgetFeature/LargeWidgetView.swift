@@ -109,7 +109,7 @@ private struct CountBreakdown: View {
                 .amgiFont(size: 22, weight: .semibold, tracking: -0.3, relativeTo: .title2)
                 .monospacedDigit()
                 .foregroundStyle(color)
-            Text(label)
+            Text(LocalizedStringKey(label))
                 .amgiFont(.micro)
                 .foregroundStyle(palette.textSecondary)
         }

@@ -51,7 +51,7 @@ struct WatchDeckDetailView: View {
             Text("\(count)")
                 .font(.headline)
                 .foregroundStyle(color)
-            Text(label)
+            Text(LocalizedStringKey(label))
                 .font(.caption2)
                 .foregroundStyle(.secondary)
         }

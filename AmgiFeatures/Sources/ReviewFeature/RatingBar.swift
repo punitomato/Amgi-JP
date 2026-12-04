@@ -92,7 +92,7 @@ struct RatingBar: View {
                         .lineLimit(1)
                         .minimumScaleFactor(0.75)
                 }
-                Text(label)
+                Text(LocalizedStringKey(label))
                     .amgiFont(.bodyEmphasis)
                     .foregroundStyle(palette.textPrimary)
             }

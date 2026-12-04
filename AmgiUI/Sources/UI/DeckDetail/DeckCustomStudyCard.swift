@@ -94,7 +94,7 @@ public struct DeckCustomStudyActionRow: View {
                         .foregroundStyle(tone)
                 }
                 .frame(width: 30, height: 30)
-                Text(label)
+                Text(LocalizedStringKey(label))
                     .amgiFont(size: 16, weight: .semibold)
                     .foregroundStyle(tone)
                     .frame(maxWidth: .infinity, alignment: .leading)
